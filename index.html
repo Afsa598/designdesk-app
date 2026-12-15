@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <title>DesignDesk Pro — Graphic Designer Studio</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #1a1a21;
+      --border: #272730;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --accent: #a855f7;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { font-size: 11px; color: var(--muted); }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 14px 16px 6px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .stat-card span { font-size: 11px; color: var(--muted); display: block; }
+    .stat-card strong { font-size: 16px; margin-top: 4px; display: block; }
+    .green { color: var(--accent-2); }
+    .amber { color: var(--warn); }
+    .purple { color: #c084fc; }
+
+    main { padding: 12px 16px; max-width: 900px; margin: 0 auto; }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 12px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      margin-top: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea { min-height: 86px; resize: vertical; }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+    button.secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    button.green-btn { background: var(--accent-2); color: #052e16; }
+    button.danger-btn { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    button.small { padding: 6px 10px; font-size: 12px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+    }
+
+    .pill.paid { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .pill.pending { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+
+    .client-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .client-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pay-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      background: var(--surface-2);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 13px;
+    }
+
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+
+    .chat-box {
+      max-height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      max-width: 90%;
+    }
+
+    .msg.user { background: var(--accent); color: #fff; align-self: flex-end; }
+    .msg.ai { background: var(--surface); border: 1px solid var(--border); align-self: flex-start; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(12, 12, 16, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      padding: 6px 4px;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      background: rgba(168, 85, 247, 0.16);
+      color: #fff;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-badge">GD</div>
+      <div>
+        <h1>DesignDesk Pro</h1>
+        <p>Clients • Payments • Design Hub • AI</p>
+      </div>
+    </div>
+    <button class="secondary small" onclick="exportBackup()">Backup JSON</button>
+  </header>
+
+  <section class="stats-strip">
+    <div class="stat-card">
+      <span>ആകെ വരുമാനം</span>
+      <strong class="purple" id="statTotal">₹0</strong>
+    </div>
+    <div class="stat-card">
+      <span>ലഭിച്ച തുക</span>
+      <strong class="green" id="statPaid">₹0</strong>
+    </div>
+    <div class="stat-card">
+      <span>കിട്ടാനുള്ളത്</span>
+      <strong class="amber" id="statDue">₹0</strong>
+    </div>
+  </section>
+
+  <main>
+    <!-- TAB 1: CLIENTS & PAYMENTS + CLIENT MESSAGE GENERATOR -->
+    <section id="tab-clients">
+      <div class="card">
+        <div class="section-title">പുതിയ ക്ലയന്റ് / ഡിസൈൻ വർക്ക് ചേർക്കുക</div>
+        <div class="grid-2">
+          <div>
+            <label>ക്ലയന്റിന്റെ പേര്</label>
+            <input id="cName" type="text" placeholder="ഉദാ: Rahul / Cafe Mojo" />
+          </div>
+          <div>
+            <label>ഡിസൈൻ തരം</label>
+            <select id="cType">
+              <option value="Logo Design">Logo Design</option>
+              <option value="Business Card">Business Card</option>
+              <option value="Photo Manipulation">Photo Manipulation</option>
+              <option value="Social Media Post">Social Media Post</option>
+              <option value="Poster / Flyer">Poster / Flyer</option>
+              <option value="Branding Kit">Branding Kit</option>
+            </select>
+          </div>
+          <div>
+            <label>ആകെ തുക (₹)</label>
+            <input id="cTotal" type="number" min="0" placeholder="2500" />
+          </div>
+          <div>
+            <label>ലഭിച്ച അഡ്വാൻസ് / തുക (₹)</label>
+            <input id="cPaid" type="number" min="0" placeholder="1000" />
+          </div>
+        </div>
+        <label>വർക്ക് ഡീറ്റെയിൽസ് / നിബന്ധനകൾ</label>
+        <textarea id="cNotes" placeholder="ഉദാ: 2 concepts, 2 revisions, PNG + JPG + source file. Advance 40% mandatory."></textarea>
+        <div class="btn-row">
+          <button onclick="addClient()">+ വർക്ക് സേവ് ചെയ്യുക</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">ക്ലയന്റിന് അയക്കാനുള്ള പ്രൊപ്പോസൽ / പേയ്‌മെന്റ് മെസ്സേജ്</div>
+        <div class="grid-2">
+          <div>
+            <label>ക്ലയന്റ് തിരഞ്ഞെടുക്കുക (ഓപ്ഷണൽ)</label>
+            <select id="msgClientSelect" onchange="fillFromClient()"></select>
+          </div>
+          <div>
+            <label>മെസ്സേജ് തരം</label>
+            <select id="msgMode" onchange="generateClientMessage()">
+              <option value="quote">പുതിയ വർക്ക് ക്വട്ടേഷൻ & അഡ്വാൻസ്</option>
+              <option value="balance">ബാക്കി തുക ആവശ്യപ്പെടാൻ</option>
+              <option value="delivery">ഫയൽ ഡെലിവറി & ഫീഡ്ബാക്ക്</option>
+            </select>
+          </div>
+        </div>
+        <label>മെസ്സേജ് (ആവശ്യത്തിന് എഡിറ്റ് ചെയ്യാം)</label>
+        <textarea id="clientMsgBox"></textarea>
+        <div class="btn-row">
+          <button class="green-btn" onclick="copyText(document.getElementById('clientMsgBox').value)">മെസ്സേജ് കോപ്പി ചെയ്യുക</button>
+        </div>
+      </div>
+
+      <div class="section-title">സേവ് ചെയ്ത പ്രോജക്റ്റുകൾ <span class="pill" id="clientCount">0</span></div>
+      <div id="clientList"></div>
+    </section>
+
+    <!-- TAB 2: DESIGN HUB (CATEGORIES + CHECKLISTS) -->
+    <section id="tab-design" class="hidden">
+      <div class="card">
+        <div class="section-title">ഡിസൈൻ വിഭാഗങ്ങൾ & ചെയ്യേണ്ട കാര്യങ്ങൾ</div>
+        <label>ഡിസൈൻ വിഭാഗം തിരഞ്ഞെടുക്കുക</label>
+        <select id="designCatSelect" onchange="renderDesignHub()"></select>
+        <div id="designInfoBox" style="margin-top: 12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">ഈ ഡിസൈനിൽ ചെയ്യേണ്ട ചെക്ക്‌ലിസ്റ്റ്</div>
+        <div id="checklistContainer"></div>
+        <div class="btn-row">
+          <input id="newTaskInput" type="text" placeholder="പുതിയൊരു സ്റ്റെപ്പ്/കാര്യം ചേർക്കുക..." style="flex:1;" />
+          <button onclick="addChecklistTask()">ചേർക്കുക</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: IDEAS & NOTES -->
+    <section id="tab-ideas" class="hidden">
+      <div class="card">
+        <div class="section-title">പുതിയ ഡിസൈൻ ഐഡിയകൾ & കോൺസെപ്റ്റുകൾ</div>
+        <label>ഐഡിയ തലക്കെട്ട്</label>
+        <input id="ideaTitle" type="text" placeholder="ഉദാ: Neon Cyber Poster / Minimalist Monogram" />
+        <label>വിശദാംശങ്ങൾ (Color palette, Font, Mood, Layout)</label>
+        <textarea id="ideaDesc" placeholder="നിങ്ങളുടെ മനസ്സിൽ വന്ന ആശയം എഴുതി വെക്കുക..."></textarea>
+        <div class="btn-row">
+          <button onclick="addIdea()">ഐഡിയ സേവ് ചെയ്യുക</button>
+        </div>
+      </div>
+
+      <div class="section-title">സേവ് ചെയ്ത ഐഡിയകൾ</div>
+      <div id="ideaList"></div>
+    </section>
+
+    <!-- TAB 4: AI STUDIO -->
+    <section id="tab-ai" class="hidden">
+      <div class="card">
+        <div class="section-title">ഡിസൈൻ AI അസിസ്റ്റന്റ്</div>
+        <label>Gemini API Key (ഓപ്ഷണൽ — ലൈവ് AI ഉത്തരങ്ങൾക്ക്; ഇല്ലെങ്കിലും സ്മാർട്ട് ഡിസൈൻ ഗൈഡ് പ്രവർത്തിക്കും)</label>
+        <div class="btn-row" style="margin-top:4px;">
+          <input id="apiKeyInput" type="password" placeholder="AIzaSy..." style="flex:1;" />
+          <button class="secondary small" onclick="saveApiKey()">Key സേവ്</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+          <button class="secondary small" onclick="quickAiPrompt('Logo design-ന് നല്ല ആശയങ്ങളും color combinations-ഉം തരിക')">Logo Ideas</button>
+          <button class="secondary small" onclick="quickAiPrompt('Photo manipulation-ൽ lighting, shadows, blending എങ്ങനെ പെർഫെക്റ്റ് ആക്കാം?')">Manipulation Tips</button>
+          <button class="secondary small" onclick="quickAiPrompt('ക്ലയന്റിനോട് വില കുറയ്ക്കാൻ പറയുമ്പോൾ എന്ത് മറുപടി കൊടുക്കണം?')">Pricing Reply</button>
+        </div>
+
+        <div id="chatBox" class="chat-box">
+          <div class="msg ai">ഹലോ ഡിസൈനർ! 👋 നിങ്ങളുടെ പുതിയ ഡിസൈൻ ആശയങ്ങൾ, കളർ പാലറ്റുകൾ, ക്ലയന്റ് സംസാരങ്ങൾ, അല്ലെങ്കിൽ വർക്ക് പ്ലാൻ എന്നിവ ഇവിടെ ചോദിക്കാം.</div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <input id="aiInput" type="text" placeholder="എന്തെങ്കിലും ചോദിക്കുക അല്ലെങ്കിൽ ഐഡിയ പറയുക..." style="flex:1;" onkeydown="if(event.key==='Enter') sendAi()" />
+          <button onclick="sendAi()">അയക്കുക</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-clients" onclick="switchTab('clients')">
+      <span>💼</span>
+      <span>Clients & Pay</span>
+    </button>
+    <button class="nav-btn" id="nav-design" onclick="switchTab('design')">
+      <span>🎨</span>
+      <span>Design Hub</span>
+    </button>
+    <button class="nav-btn" id="nav-ideas" onclick="switchTab('ideas')">
+      <span>💡</span>
+      <span>Ideas</span>
+    </button>
+    <button class="nav-btn" id="nav-ai" onclick="switchTab('ai')">
+      <span>✨</span>
+      <span>AI Studio</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast">കോപ്പി ചെയ്തു!</div>
+
+  <script>
+    const STORAGE_KEY = "designdesk_pro_v1";
+
+    const DEFAULT_DESIGN_HUB = {
+      "Logo Design": {
+        spec: "Vector (SVG/AI/PDF) + Transparent PNG. Black/White വേർഷനിൽ പോലും വ്യക്തമായിരിക്കണം.",
+        tasks: [
+          "ക്ലയന്റിന്റെ ബിസിനസ് & ടാർഗെറ്റ് ഓഡിയൻസ് മനസ്സിലാക്കുക",
+          "പേപ്പറിൽ 15–20 rough sketches വരയ്ക്കുക",
+          "2–3 വ്യത്യസ്ത കോൺസെപ്റ്റുകൾ (Minimal / Symbol / Wordmark) തയ്യാറാക്കുക",
+          "Small size-ലും (Favicon/Avatar) വ്യക്തമാണോ എന്ന് പരിശോധിക്കുക",
+          "Final files (PNG, JPG, Vector/Source) എക്സ്പോർട്ട് ചെയ്യുക"
+        ]
+      },
+      "Business Card": {
+        spec: "Standard size: 3.5 x 2 inch (89 x 51 mm), 300 DPI, CMYK color mode, Bleed 0.125 inch.",
+        tasks: [
+          "Front & Back layout തീരുമാനിക്കുക",
+          "പേര്, ഫോൺ, ഇമെയിൽ, സോഷ്യൽ/വെബ്, QR കോഡ് എന്നിവ കൃത്യമാണോ എന്ന് ചെക്ക് ചെയ്യുക",
+          "Safe zone-നുള്ളിൽ പ്രധാന ടെക്സ്റ്റ് വയ്ക്കുക",
+          "CMYK + Bleed ഉൾപ്പെടുത്തി Print-ready PDF എടുക്കുക"
+        ]
+      },
+      "Photo Manipulation": {
+        spec: "High-res layers, Non-destructive masks, Matching light direction & color grading.",
+        tasks: [
+          "എല്ലാ സബ്ജക്റ്റുകളുടെയും ലൈറ്റ് സോഴ്സ് (Left/Right/Top/Back) ഒരേ ദിശയിലാക്കുക",
+          "Contact shadows & cast shadows കൃത്യമായി ചേർക്കുക",
+          "Color balance, levels, camera raw/LUT ഉപയോഗിച്ച് എലമെന്റുകൾ യോജിപ്പിക്കുക",
+          "Edges (hair/foliage) സ്മൂത്ത് ആക്കി ഫൈനൽ ടച്ച്-അപ്പ് നൽകുക"
+        ]
+      },
+      "Social Media Post": {
+        spec: "Instagram Square: 1080x1080 px | Portrait: 1080x1350 px | Story/Reel cover: 1080x1920 px | 72–150 DPI sRGB.",
+        tasks: [
+          "Hook / Headline വ്യക്തവും വായിക്കാൻ എളുപ്പവുമാക്കുക",
+          "Typography hierarchy (Title > Subtext > CTA) പാലിക്കുക",
+          "Brand colors & fonts ഉപയോഗിക്കുക",
+          "മൊബൈൽ സ്ക്രീനിൽ സൂം ചെയ്യാതെ വായിക്കാമോ എന്ന് നോക്കുക"
+        ]
+      },
+      "Poster / Flyer": {
+        spec: "Digital poster: 1080x1350 / 1080x1920 px (RGB) | Print flyer: A5/A4 (300 DPI, CMYK).",
+        tasks: [
+          "പ്രധാന മെസ്സേജ് / ഓഫർ ആദ്യ നോട്ടത്തിൽ തന്നെ കാണത്തക്കവിധം വയ്ക്കുക",
+          "Date, Time, Venue / Contact വിവരങ്ങൾ തെറ്റില്ലെന്ന് ഉറപ്പാക്കുക",
+          "Visual balance & whitespace നിലനിർത്തുക"
+        ]
+      },
+      "Branding Kit": {
+        spec: "Logo variations, Color palette (HEX/RGB/CMYK), Typography guide, Social & stationery templates.",
+        tasks: [
+          "Primary & Secondary color codes കുറിക്കുക",
+          "Heading & Body font names വ്യക്തമാക്കുക",
+          "Sample mockups (Signboard/Cup/Post) തയ്യാറാക്കി അവതരിപ്പിക്കുക"
+        ]
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            clients: parsed.clients || [],
+            ideas: parsed.ideas || [],
+            designHub: parsed.designHub || structuredClone(DEFAULT_DESIGN_HUB),
+            apiKey: parsed.apiKey || ""
+          };
+        }
+      } catch (e) {}
+      return {
+        clients: [],
+        ideas: [],
+        designHub: structuredClone(DEFAULT_DESIGN_HUB),
+        apiKey: ""
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderStats();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function copyText(text) {
+      if (!text.trim()) return;
+      navigator.clipboard.writeText(text).then(() => showToast("കോപ്പി ചെയ്തു!"));
+    }
+
+    function switchTab(tabName) {
+      ["clients", "design", "ideas", "ai"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
+      });
+      if (tabName === "design") renderDesignHub();
+      if (tabName === "ideas") renderIdeas();
+      if (tabName === "ai") document.getElementById("apiKeyInput").value = state.apiKey || "";
+    }
+
+    function formatINR(n) {
+      return "₹" + Number(n || 0).toLocaleString("en-IN");
+    }
+
+    function renderStats() {
+      const total = state.clients.reduce((s, c) => s + Number(c.total || 0), 0);
+      const paid = state.clients.reduce((s, c) => s + Number(c.paid || 0), 0);
+      const due = Math.max(0, total - paid);
+
+      document.getElementById("statTotal").textContent = formatINR(total);
+      document.getElementById("statPaid").textContent = formatINR(paid);
+      document.getElementById("statDue").textContent = formatINR(due);
+      document.getElementById("clientCount").textContent = state.clients.length;
+    }
+
+    function addClient() {
+      const name = document.getElementById("cName").value.trim();
+      const type = document.getElementById("cType").value;
+      const total = Number(document.getElementById("cTotal").value || 0);
+      const paid = Number(document.getElementById("cPaid").value || 0);
+      const notes = document.getElementById("cNotes").value.trim();
+
+      if (!name) {
+        showToast("ക്ലയന്റിന്റെ പേര് നൽകുക");
+        return;
+      }
+
+      state.clients.unshift({
+        id: Date.now(),
+        name,
+        type,
+        total,
+        paid,
+        notes,
+        createdAt: new Date().toLocaleDateString("en-IN")
+      });
+
+      document.getElementById("cName").value = "";
+      document.getElementById("cTotal").value = "";
+      document.getElementById("cPaid"<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <title>DesignDesk Pro — Graphic Designer Studio</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #1a1a21;
+      --border: #272730;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --accent: #a855f7;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { font-size: 11px; color: var(--muted); }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 14px 16px 6px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .stat-card span { font-size: 11px; color: var(--muted); display: block; }
+    .stat-card strong { font-size: 16px; margin-top: 4px; display: block; }
+    .green { color: var(--accent-2); }
+    .amber { color: var(--warn); }
+    .purple { color: #c084fc; }
+
+    main { padding: 12px 16px; max-width: 900px; margin: 0 auto; }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 12px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      margin-top: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea { min-height: 86px; resize: vertical; }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+    button.secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    button.green-btn { background: var(--accent-2); color: #052e16; }
+    button.danger-btn { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    button.small { padding: 6px 10px; font-size: 12px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+    }
+
+    .pill.paid { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .pill.pending { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+
+    .client-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .client-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pay-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      background: var(--surface-2);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 13px;
+    }
+
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+
+    .chat-box {
+      max-height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      max-width: 90%;
+    }
+
+    .msg.user { background: var(--accent); color: #fff; align-self: flex-end; }
+    .msg.ai { background: var(--surface); border: 1px solid var(--border); align-self: flex-start; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(12, 12, 16, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      padding: 6px 4px;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      background: rgba(168, 85, 247, 0.16);
+      color: #fff;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-badge">GD</div>
+      <div>
+        <h1>DesignDesk Pro</h1>
+        <p>Clients • Payments • Design Hub • AI</p>
+      </div>
+    </div>
+    <button class="secondary small" onclick="exportBackup()">Backup JSON</button>
+  </header>
+
+  <section class="stats-strip">
+    <div class="stat-card">
+      <span>ആകെ വരുമാനം</span>
+      <strong class="purple" id="statTotal">₹0</strong>
+    </div>
+    <div class="stat-card">
+      <span>ലഭിച്ച തുക</span>
+      <strong class="green" id="statPaid">₹0</strong>
+    </div>
+    <div class="stat-card">
+      <span>കിട്ടാനുള്ളത്</span>
+      <strong class="amber" id="statDue">₹0</strong>
+    </div>
+  </section>
+
+  <main>
+    <!-- TAB 1: CLIENTS & PAYMENTS + CLIENT MESSAGE GENERATOR -->
+    <section id="tab-clients">
+      <div class="card">
+        <div class="section-title">പുതിയ ക്ലയന്റ് / ഡിസൈൻ വർക്ക് ചേർക്കുക</div>
+        <div class="grid-2">
+          <div>
+            <label>ക്ലയന്റിന്റെ പേര്</label>
+            <input id="cName" type="text" placeholder="ഉദാ: Rahul / Cafe Mojo" />
+          </div>
+          <div>
+            <label>ഡിസൈൻ തരം</label>
+            <select id="cType">
+              <option value="Logo Design">Logo Design</option>
+              <option value="Business Card">Business Card</option>
+              <option value="Photo Manipulation">Photo Manipulation</option>
+              <option value="Social Media Post">Social Media Post</option>
+              <option value="Poster / Flyer">Poster / Flyer</option>
+              <option value="Branding Kit">Branding Kit</option>
+            </select>
+          </div>
+          <div>
+            <label>ആകെ തുക (₹)</label>
+            <input id="cTotal" type="number" min="0" placeholder="2500" />
+          </div>
+          <div>
+            <label>ലഭിച്ച അഡ്വാൻസ് / തുക (₹)</label>
+            <input id="cPaid" type="number" min="0" placeholder="1000" />
+          </div>
+        </div>
+        <label>വർക്ക് ഡീറ്റെയിൽസ് / നിബന്ധനകൾ</label>
+        <textarea id="cNotes" placeholder="ഉദാ: 2 concepts, 2 revisions, PNG + JPG + source file. Advance 40% mandatory."></textarea>
+        <div class="btn-row">
+          <button onclick="addClient()">+ വർക്ക് സേവ് ചെയ്യുക</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">ക്ലയന്റിന് അയക്കാനുള്ള പ്രൊപ്പോസൽ / പേയ്‌മെന്റ് മെസ്സേജ്</div>
+        <div class="grid-2">
+          <div>
+            <label>ക്ലയന്റ് തിരഞ്ഞെടുക്കുക (ഓപ്ഷണൽ)</label>
+            <select id="msgClientSelect" onchange="fillFromClient()"></select>
+          </div>
+          <div>
+            <label>മെസ്സേജ് തരം</label>
+            <select id="msgMode" onchange="generateClientMessage()">
+              <option value="quote">പുതിയ വർക്ക് ക്വട്ടേഷൻ & അഡ്വാൻസ്</option>
+              <option value="balance">ബാക്കി തുക ആവശ്യപ്പെടാൻ</option>
+              <option value="delivery">ഫയൽ ഡെലിവറി & ഫീഡ്ബാക്ക്</option>
+            </select>
+          </div>
+        </div>
+        <label>മെസ്സേജ് (ആവശ്യത്തിന് എഡിറ്റ് ചെയ്യാം)</label>
+        <textarea id="clientMsgBox"></textarea>
+        <div class="btn-row">
+          <button class="green-btn" onclick="copyText(document.getElementById('clientMsgBox').value)">മെസ്സേജ് കോപ്പി ചെയ്യുക</button>
+        </div>
+      </div>
+
+      <div class="section-title">സേവ് ചെയ്ത പ്രോജക്റ്റുകൾ <span class="pill" id="clientCount">0</span></div>
+      <div id="clientList"></div>
+    </section>
+
+    <!-- TAB 2: DESIGN HUB (CATEGORIES + CHECKLISTS) -->
+    <section id="tab-design" class="hidden">
+      <div class="card">
+        <div class="section-title">ഡിസൈൻ വിഭാഗങ്ങൾ & ചെയ്യേണ്ട കാര്യങ്ങൾ</div>
+        <label>ഡിസൈൻ വിഭാഗം തിരഞ്ഞെടുക്കുക</label>
+        <select id="designCatSelect" onchange="renderDesignHub()"></select>
+        <div id="designInfoBox" style="margin-top: 12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">ഈ ഡിസൈനിൽ ചെയ്യേണ്ട ചെക്ക്‌ലിസ്റ്റ്</div>
+        <div id="checklistContainer"></div>
+        <div class="btn-row">
+          <input id="newTaskInput" type="text" placeholder="പുതിയൊരു സ്റ്റെപ്പ്/കാര്യം ചേർക്കുക..." style="flex:1;" />
+          <button onclick="addChecklistTask()">ചേർക്കുക</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: IDEAS & NOTES -->
+    <section id="tab-ideas" class="hidden">
+      <div class="card">
+        <div class="section-title">പുതിയ ഡിസൈൻ ഐഡിയകൾ & കോൺസെപ്റ്റുകൾ</div>
+        <label>ഐഡിയ തലക്കെട്ട്</label>
+        <input id="ideaTitle" type="text" placeholder="ഉദാ: Neon Cyber Poster / Minimalist Monogram" />
+        <label>വിശദാംശങ്ങൾ (Color palette, Font, Mood, Layout)</label>
+        <textarea id="ideaDesc" placeholder="നിങ്ങളുടെ മനസ്സിൽ വന്ന ആശയം എഴുതി വെക്കുക..."></textarea>
+        <div class="btn-row">
+          <button onclick="addIdea()">ഐഡിയ സേവ് ചെയ്യുക</button>
+        </div>
+      </div>
+
+      <div class="section-title">സേവ് ചെയ്ത ഐഡിയകൾ</div>
+      <div id="ideaList"></div>
+    </section>
+
+    <!-- TAB 4: AI STUDIO -->
+    <section id="tab-ai" class="hidden">
+      <div class="card">
+        <div class="section-title">ഡിസൈൻ AI അസിസ്റ്റന്റ്</div>
+        <label>Gemini API Key (ഓപ്ഷണൽ — ലൈവ് AI ഉത്തരങ്ങൾക്ക്; ഇല്ലെങ്കിലും സ്മാർട്ട് ഡിസൈൻ ഗൈഡ് പ്രവർത്തിക്കും)</label>
+        <div class="btn-row" style="margin-top:4px;">
+          <input id="apiKeyInput" type="password" placeholder="AIzaSy..." style="flex:1;" />
+          <button class="secondary small" onclick="saveApiKey()">Key സേവ്</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+          <button class="secondary small" onclick="quickAiPrompt('Logo design-ന് നല്ല ആശയങ്ങളും color combinations-ഉം തരിക')">Logo Ideas</button>
+          <button class="secondary small" onclick="quickAiPrompt('Photo manipulation-ൽ lighting, shadows, blending എങ്ങനെ പെർഫെക്റ്റ് ആക്കാം?')">Manipulation Tips</button>
+          <button class="secondary small" onclick="quickAiPrompt('ക്ലയന്റിനോട് വില കുറയ്ക്കാൻ പറയുമ്പോൾ എന്ത് മറുപടി കൊടുക്കണം?')">Pricing Reply</button>
+        </div>
+
+        <div id="chatBox" class="chat-box">
+          <div class="msg ai">ഹലോ ഡിസൈനർ! 👋 നിങ്ങളുടെ പുതിയ ഡിസൈൻ ആശയങ്ങൾ, കളർ പാലറ്റുകൾ, ക്ലയന്റ് സംസാരങ്ങൾ, അല്ലെങ്കിൽ വർക്ക് പ്ലാൻ എന്നിവ ഇവിടെ ചോദിക്കാം.</div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <input id="aiInput" type="text" placeholder="എന്തെങ്കിലും ചോദിക്കുക അല്ലെങ്കിൽ ഐഡിയ പറയുക..." style="flex:1;" onkeydown="if(event.key==='Enter') sendAi()" />
+          <button onclick="sendAi()">അയക്കുക</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-clients" onclick="switchTab('clients')">
+      <span>💼</span>
+      <span>Clients & Pay</span>
+    </button>
+    <button class="nav-btn" id="nav-design" onclick="switchTab('design')">
+      <span>🎨</span>
+      <span>Design Hub</span>
+    </button>
+    <button class="nav-btn" id="nav-ideas" onclick="switchTab('ideas')">
+      <span>💡</span>
+      <span>Ideas</span>
+    </button>
+    <button class="nav-btn" id="nav-ai" onclick="switchTab('ai')">
+      <span>✨</span>
+      <span>AI Studio</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast">കോപ്പി ചെയ്തു!</div>
+
+  <script>
+    const STORAGE_KEY = "designdesk_pro_v1";
+
+    const DEFAULT_DESIGN_HUB = {
+      "Logo Design": {
+        spec: "Vector (SVG/AI/PDF) + Transparent PNG. Black/White വേർഷനിൽ പോലും വ്യക്തമായിരിക്കണം.",
+        tasks: [
+          "ക്ലയന്റിന്റെ ബിസിനസ് & ടാർഗെറ്റ് ഓഡിയൻസ് മനസ്സിലാക്കുക",
+          "പേപ്പറിൽ 15–20 rough sketches വരയ്ക്കുക",
+          "2–3 വ്യത്യസ്ത കോൺസെപ്റ്റുകൾ (Minimal / Symbol / Wordmark) തയ്യാറാക്കുക",
+          "Small size-ലും (Favicon/Avatar) വ്യക്തമാണോ എന്ന് പരിശോധിക്കുക",
+          "Final files (PNG, JPG, Vector/Source) എക്സ്പോർട്ട് ചെയ്യുക"
+        ]
+      },
+      "Business Card": {
+        spec: "Standard size: 3.5 x 2 inch (89 x 51 mm), 300 DPI, CMYK color mode, Bleed 0.125 inch.",
+        tasks: [
+          "Front & Back layout തീരുമാനിക്കുക",
+          "പേര്, ഫോൺ, ഇമെയിൽ, സോഷ്യൽ/വെബ്, QR കോഡ് എന്നിവ കൃത്യമാണോ എന്ന് ചെക്ക് ചെയ്യുക",
+          "Safe zone-നുള്ളിൽ പ്രധാന ടെക്സ്റ്റ് വയ്ക്കുക",
+          "CMYK + Bleed ഉൾപ്പെടുത്തി Print-ready PDF എടുക്കുക"
+        ]
+      },
+      "Photo Manipulation": {
+        spec: "High-res layers, Non-destructive masks, Matching light direction & color grading.",
+        tasks: [
+          "എല്ലാ സബ്ജക്റ്റുകളുടെയും ലൈറ്റ് സോഴ്സ് (Left/Right/Top/Back) ഒരേ ദിശയിലാക്കുക",
+          "Contact shadows & cast shadows കൃത്യമായി ചേർക്കുക",
+          "Color balance, levels, camera raw/LUT ഉപയോഗിച്ച് എലമെന്റുകൾ യോജിപ്പിക്കുക",
+          "Edges (hair/foliage) സ്മൂത്ത് ആക്കി ഫൈനൽ ടച്ച്-അപ്പ് നൽകുക"
+        ]
+      },
+      "Social Media Post": {
+        spec: "Instagram Square: 1080x1080 px | Portrait: 1080x1350 px | Story/Reel cover: 1080x1920 px | 72–150 DPI sRGB.",
+        tasks: [
+          "Hook / Headline വ്യക്തവും വായിക്കാൻ എളുപ്പവുമാക്കുക",
+          "Typography hierarchy (Title > Subtext > CTA) പാലിക്കുക",
+          "Brand colors & fonts ഉപയോഗിക്കുക",
+          "മൊബൈൽ സ്ക്രീനിൽ സൂം ചെയ്യാതെ വായിക്കാമോ എന്ന് നോക്കുക"
+        ]
+      },
+      "Poster / Flyer": {
+        spec: "Digital poster: 1080x1350 / 1080x1920 px (RGB) | Print flyer: A5/A4 (300 DPI, CMYK).",
+        tasks: [
+          "പ്രധാന മെസ്സേജ് / ഓഫർ ആദ്യ നോട്ടത്തിൽ തന്നെ കാണത്തക്കവിധം വയ്ക്കുക",
+          "Date, Time, Venue / Contact വിവരങ്ങൾ തെറ്റില്ലെന്ന് ഉറപ്പാക്കുക",
+          "Visual balance & whitespace നിലനിർത്തുക"
+        ]
+      },
+      "Branding Kit": {
+        spec: "Logo variations, Color palette (HEX/RGB/CMYK), Typography guide, Social & stationery templates.",
+        tasks: [
+          "Primary & Secondary color codes കുറിക്കുക",
+          "Heading & Body font names വ്യക്തമാക്കുക",
+          "Sample mockups (Signboard/Cup/Post) തയ്യാറാക്കി അവതരിപ്പിക്കുക"
+        ]
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            clients: parsed.clients || [],
+            ideas: parsed.ideas || [],
+            designHub: parsed.designHub || structuredClone(DEFAULT_DESIGN_HUB),
+            apiKey: parsed.apiKey || ""
+          };
+        }
+      } catch (e) {}
+      return {
+        clients: [],
+        ideas: [],
+        designHub: structuredClone(DEFAULT_DESIGN_HUB),
+        apiKey: ""
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderStats();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function copyText(text) {
+      if (!text.trim()) return;
+      navigator.clipboard.writeText(text).then(() => showToast("കോപ്പി ചെയ്തു!"));
+    }
+
+    function switchTab(tabName) {
+      ["clients", "design", "ideas", "ai"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
+      });
+      if (tabName === "design") renderDesignHub();
+      if (tabName === "ideas") renderIdeas();
+      if (tabName === "ai") document.getElementById("apiKeyInput").value = state.apiKey || "";
+    }
+
+    function formatINR(n) {
+      return "₹" + Number(n || 0).toLocaleString("en-IN");
+    }
+
+    function renderStats() {
+      const total = state.clients.reduce((s, c) => s + Number(c.total || 0), 0);
+      const paid = state.clients.reduce((s, c) => s + Number(c.paid || 0), 0);
+      const due = Math.max(0, total - paid);
+
+      document.getElementById("statTotal").textContent = formatINR(total);
+      document.getElementById("statPaid").textContent = formatINR(paid);
+      document.getElementById("statDue").textContent = formatINR(due);
+      document.getElementById("clientCount").textContent = state.clients.length;
+    }
+
+    function addClient() {
+      const name = document.getElementById("cName").value.trim();
+      const type = document.getElementById("cType").value;
+      const total = Number(document.getElementById("cTotal").value || 0);
+      const paid = Number(document.getElementById("cPaid").value || 0);
+      const notes = document.getElementById("cNotes").value.trim();
+
+      if (!name) {
+        showToast("ക്ലയന്റിന്റെ പേര് നൽകുക");
+        return;
+      }
+
+      state.clients.unshift({
+        id: Date.now(),
+        name,
+        type,
+        total,
+        paid,
+        notes,
+        createdAt: new Date().toLocaleDateString("en-IN")
+      });
+
+      document.getElementById("cName").value = "";
+      document.getElementById("cTotal").value = "";
+      document.getElementById("cPaid").value = "";
+      document.getElementById("cNotes").value = "";
+
+      saveState();
+      renderClients();
+      populateClientDropdown();
+      showToast("വർക്ക് സേവ് ചെയ്തു!");
+    }
+
+    function addPaymentToClient(id) {
+      const amtStr = prompt("കൂടുതലായി ലഭിച്ച തുക (₹) എത്രയാണ്?");
+      if (!amtStr) return;
+      const amt = Number(amtStr);
+      if (isNaN(amt) || amt <= 0) return;
+
+      const c = state.clients.find(item => item.id === id);
+      if (!c) return;
+      c.paid = Number(c.paid || 0) + amt;
+      saveState();
+      renderClients();
+      populateClientDropdown();
+      showToast("പേയ്‌മെന്റ് അപ്ഡേറ്റ് ചെയ്തു!");
+    }
+
+    function deleteClient(id) {
+      if (!confirm("ഈ പ്രോജക്റ്റ് ഡിലീറ്റ് ചെയ്യണോ?")) return;
+      state.clients = state.clients.filter(c => c.id !== id);
+      saveState();
+      renderClients();
+      populateClientDropdown();
+    }
+
+    function renderClients() {
+      const box = document.getElementById("clientList");
+      if (!state.clients.length) {
+        box.innerHTML = `<div class="card" style="color:var(--muted); font-size:13px;">ഇതുവരെ ക്ലയന്റ് വർക്കുകൾ ചേർത്തിട്ടില്ല. മുകളിൽ ചേർക്കാം.</div>`;
+        return;
+      }
+
+      box.innerHTML = state.clients.map(c => {
+        const due = Math.max(0, Number(c.total || 0) - Number(c.paid || 0));
+        const isPaid = due === 0 && Number(c.total || 0) > 0;
+        return `
+          <div class="card client-item">
+            <div class="client-top">
+              <div>
+                <strong>${escapeHtml(c.name)}</strong>
+                <div style="margin-top:4px; display:flex; gap:6px; flex-wrap:wrap;">
+                  <span class="pill">${escapeHtml(c.type)}</span>
+                  <span class="pill ${isPaid ? "paid" : "pending"}">${isPaid ? "Completed / Paid" : "Balance Due"}</span>
+                </div>
+              </div>
+              <span style="font-size:11px; color:var(--muted);">${c.createdAt}</span>
+            </div>
+            ${c.notes ? `<p style="font-size:13px; color:var(--muted);">${escapeHtml(c.notes)}</p>` : ""}
+            <div class="pay-box">
+              <span>ആകെ: <strong>${formatINR(c.total)}</strong></span>
+              <span class="green">ലഭിച്ചത്: <strong>${formatINR(c.paid)}</strong></span>
+              <span class="amber">ബാക്കി: <strong>${formatINR(due)}</strong></span>
+            </div>
+            <div class="btn-row" style="margin-top:0;">
+              ${due > 0 ? `<button class="green-btn small" onclick="addPaymentToClient(${c.id})">+ പേയ്‌മെന്റ് ചേർക്കുക</button>` : ""}
+              <button class="secondary small" onclick="selectClientForMsg(${c.id})">മെസ്സേജ് ഉണ്ടാക്കുക</button>
+              <button class="danger-btn small" onclick="deleteClient(${c.id})">ഡിലീറ്റ്</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function populateClientDropdown() {
+      const sel = document.getElementById("msgClientSelect");
+      const current = sel.value;
+      sel.innerHTML = `<option value="">-- മാനുവൽ / പുതിയ ക്ലയന്റ് --</option>` +
+        state.clients.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.type)})</option>`).join("");
+      if (current) sel.value = current;
+      generateClientMessage();
+    }
+
+    function selectClientForMsg(id) {
+      document.getElementById("msgClientSelect").value = String(id);
+      generateClientMessage();
+      document.getElementById("clientMsgBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function fillFromClient() {
+      generateClientMessage();
+    }
+
+    function generateClientMessage() {
+      const id = document.getElementById("msgClientSelect").value;
+      const mode = document.getElementById("msgMode").value;
+      const c = state.clients.find(item => String(item.id) === String(id));
+
+      const name = c ? c.name : "Sir/Ma'am";
+      const type = c ? c.type : "Design Work";
+      const total = c ? Number(c.total || 0) : 2000;
+      const paid = c ? Number(c.paid || 0) : 0;
+      const due = Math.max(0, total - paid);
+
+      let text = "";
+      if (mode === "quote") {
+        text = `Hello ${name},\n\n"${type}" വർക്കിന്റെ ഡീറ്റെയിൽസ് ലഭിച്ചു. നന്ദി!\n• ആകെ തുക: ${formatINR(total)}\n• വർക്ക് തുടങ്ങുന്നതിന് അഡ്വാൻസ്: ${formatINR(paid > 0 ? paid : Math.round(total * 0.4))}\n\nഅഡ്വാൻസ് കൺഫേം ചെയ്താലുടൻ ഡിസൈൻ വർക്ക് ആരംഭിക്കുന്നതാണ്. കൂടുതൽ വിവരങ്ങൾക്ക് ചോദിക്കാം.`;
+      } else if (mode === "balance") {
+        text = `Hello ${name},\n\n"${type}" ഡിസൈനിന്റെ പ്രധാന ഭാഗം പൂർത്തിയായിട്ടുണ്ട്.\n• ആകെ തുക: ${formatINR(total)}\n• ഇതുവരെ ലഭിച്ചത്: ${formatINR(paid)}\n• ബാക്കി നൽകാനുള്ള തുക: ${formatINR(due)}\n\nബാക്കി തുക പൂർത്തിയാക്കിയാൽ ഫൈനൽ ഹൈ-റെസല്യൂഷൻ / സോഴ്സ് ഫയലുകൾ അയച്ചു തരുന്നതാണ്.`;
+      } else {
+        text = `Hello ${name},\n\n"${type}" ഡിസൈൻ ഫയലുകൾ തയ്യാറായിട്ടുണ്ട്! ദയവായി ഒന്ന് പരിശോധിച്ച് അഭിപ്രായം അറിയിക്കുക. എന്തെങ്കിലും ചെറിയ മാറ്റങ്ങൾ ആവശ്യമുണ്ടെങ്കിൽ പറയുക.`;
+      }
+
+      document.getElementById("clientMsgBox").value = text;
+    }
+
+    function initDesignSelect() {
+      const sel = document.getElementById("designCatSelect");
+      sel.innerHTML = Object.keys(state.designHub)
+        .map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`)
+        .join("");
+      renderDesignHub();
+    }
+
+    function renderDesignHub() {
+      const cat = document.getElementById("designCatSelect").value;
+      const data = state.designHub[cat];
+      if (!data) return;
+
+      document.getElementById("designInfoBox").innerHTML = `
+        <div class="pay-box">
+          <div><strong>📐 Specs & Format:</strong><br><span style="color:var(--muted);">${escapeHtml(data.spec)}</span></div>
+        </div>
+      `;
+
+      const list = document.getElementById("checklistContainer");
+      list.innerHTML = data.tasks.map((t, idx) => `
+        <div class="checklist-item">
+          <input type="checkbox" id="chk_${idx}" ${t.done ? "checked" : ""} onchange="toggleTask(${idx})" />
+          <label for="chk_${idx}" style="margin:0; cursor:pointer; flex:1;" class="${t.done ? "done-text" : ""}">${escapeHtml(typeof t === "string" ? t : t.text)}</label>
+          <button class="danger-btn small" onclick="removeTask(${idx})">✕</button>
+        </div>
+      `).join("");
+
+      // normalize strings to objects if needed
+      state.designHub[cat].tasks = data.tasks.map(t => typeof t === "string" ? { text: t, done: false } : t);
+      saveState();
+    }
+
+    function toggleTask(idx) {
+      const cat = document.getElementById("designCatSelect").value;
+      state.designHub[cat].tasks[idx].done = !state.designHub[cat].tasks[idx].done;
+      saveState();
+      renderDesignHub();
+    }
+
+    function addChecklistTask() {
+      const inp = document.getElementById("newTaskInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      const cat = document.getElementById("designCatSelect").value;
+      state.designHub[cat].tasks.push({ text: val, done: false });
+      inp.value = "";
+      saveState();
+      renderDesignHub();
+    }
+
+    function removeTask(idx) {
+      const cat = document.getElementById("designCatSelect").value;
+      state.designHub[cat].tasks.splice(idx, 1);
+      saveState();
+      renderDesignHub();
+    }
+
+    function addIdea() {
+      const title = document.getElementById("ideaTitle").value.trim();
+      const desc = document.getElementById("ideaDesc").value.trim();
+      if (!title && !desc) return;
+
+      state.ideas.unshift({
+        id: Date.now(),
+        title: title || "Untitled Idea",
+        desc,
+        date: new Date().toLocaleDateString("en-IN")
+      });
+
+      document.getElementById("ideaTitle").value = "";
+      document.getElementById("ideaDesc").value = "";
+      saveState();
+      renderIdeas();
+      showToast("ഐഡിയ സേവ് ചെയ്തു!");
+    }
+
+    function deleteIdea(id) {
+      state.ideas = state.ideas.filter(i => i.id !== id);
+      saveState();
+      renderIdeas();
+    }
+
+    function renderIdeas() {
+      const box = document.getElementById("ideaList");
+      if (!state.ideas.length) {
+        box.innerHTML = `<div class="card" style="color:var(--muted); font-size:13px;">ഇതുവരെ ഐഡിയകൾ ഒന്നും സേവ് ചെയ്തിട്ടില്ല.</div>`;
+        return;
+      }
+      box.innerHTML = state.ideas.map(i => `
+        <div class="card">
+          <div class="client-top">
+            <strong>💡 ${escapeHtml(i.title)}</strong>
+            <span style="font-size:11px; color:var(--muted);">${i.date}</span>
+          </div>
+          <p style="margin-top:8px; font-size:13px; color:var(--muted); white-space:pre-wrap;">${escapeHtml(i.desc)}</p>
+          <div class="btn-row">
+            <button class="secondary small" onclick="copyText(${JSON.stringify(i.title + '\n' + i.desc)})">കോപ്പി</button>
+            <button class="danger-btn small" onclick="deleteIdea(${i.id})">ഡിലീറ്റ്</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function saveApiKey() {
+      state.apiKey = document.getElementById("apiKeyInput").value.trim();
+      saveState();
+      showToast("API Key സേവ് ചെയ്തു!");
+    }
+
+    function quickAiPrompt(q) {
+      document.getElementById("aiInput").value = q;
+      sendAi();
+    }
+
+    function appendMsg(role, text) {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function offlineDesignAi(promptText) {
+      const p = promptText.toLowerCase();
+      if (p.includes("logo")) {
+        return "Logo ഡിസൈൻ ആശയങ്ങൾ:\n1. Minimal Geometric Symbol + Clean Sans font\n2. Negative space ഉപയോഗിച്ചുള്ള Smart Icon\n3. Color combos: Deep Black + Gold/Electric Purple, അല്ലെങ്കിൽ Forest Green + Cream.\nടിപ്: ആദ്യം 1 സ്കെയിലിൽ (ചെറുതാക്കി) നോക്കുക; വ്യക്തമല്ലെങ്കിൽ സിമ്പിൾ ആക്കുക.";
+      }
+      if (p.includes("manipul") || p.includes("light") || p.includes("photo")) {
+        return "Photo Manipulation ടിപ്സ്:\n1. Light Direction: എല്ലാ ഒബ്ജക്റ്റുകളിലും വെളിച്ചം ഒരേ ഭാഗത്തുനിന്ന് വരുന്നതായി തോന്നണം.\n2. Shadows: താഴെ Soft + Dark contact shadow ചേർക്കുക.\n3. Color Match: ബാക്ക്ഗ്രൗണ്ടിന്റെ Warm/Cool ടോൺ ഫോർഗ്രൗണ്ടിലേക്കും കൊണ്ടുവരിക.";
+      }
+      if (p.includes("price") || p.includes("വില") || p.includes("പൈസ") || p.includes("client")) {
+        return "ക്ലയന്റ് വില കുറയ്ക്കാൻ പറയുമ്പോൾ:\n\"സർ/മാഡം, ഈ വർക്കിന് ഇത്രയും സമയം/ക്വാളിറ്റി കൊടുക്കുന്നതിനാലാണ് ഈ റേറ്റ്. വേണമെങ്കിൽ revisions കുറച്ചോ deliverables മാറ്റി ഒരു basic package ആക്കി നൽകാം — പക്ഷേ ക്വാളിറ്റി കുറയ്ക്കില്ല.\"\nഎപ്പോഴും 30%–50% അഡ്വാൻസ് വാങ്ങാൻ ശ്രമിക്കുക.";
+      }
+      return "നല്ലൊരു ഡിസൈൻ ആശയം! 💡\n• ആദ്യം Goal (Sales / Brand awareness / Engagement) വ്യക്തമാക്കുക.\n• 1 Main Focal Point + 2–3 Supporting Elements മാത്രം വയ്ക്കുക.\n• കൂടുതൽ കൃത്യമായ AI ഉത്തരങ്ങൾ വേണമെങ്കിൽ മുകളിൽ Gemini API Key നൽകാം.";
+    }
+
+    async function sendAi() {
+      const inp = document.getElementById("aiInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = "";
+
+      appendMsg("user", text);
+      const loadingBubble = appendMsg("ai", "ചിന്തിക്കുന്നു...");
+
+      if (!state.apiKey) {
+        setTimeout(() => {
+          loadingBubble.textContent = offlineDesignAi(text);
+        }, 250);
+        return;
+      }
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{ text: "You are a helpful graphic design, branding, and client-management assistant for a graphic designer. Reply clearly in Malayalam with practical design advice." }]
+              },
+              contents: [{ parts: [{ text }] }]
+            })
+          }
+        );
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || offlineDesignAi(text);
+        loadingBubble.textContent = reply;
+      } catch (err) {
+        loadingBubble.textContent = offlineDesignAi(text);
+      }
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "designdesk-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("ബാക്കപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്തു!");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initial render
+    renderStats();
+    renderClients();
+    populateClientDropdown();
+    initDesignSelect();
+    renderIdeas();
+  </script>
+</body>
+</html>
